@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel Monville Bhayli | Luxury Stay in Vadodara</title>
+    <meta name="description" content="Experience premium comfort at Hotel Monville Bhayli. Luxury rooms, modern amenities, and warm hospitality in the heart of Bhayli, Vadodara." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sand: {
+                50: '#fdf9f3',
+                100: '#f7ebdb',
+                200: '#f0dcc3',
+              },
+              gold: {
+                400: '#e0b85a',
+                500: '#d4a33a',
+              },
+              navy: {
+                900: '#0b1324',
+                800: '#141b33',
+              },
+            },
+            fontFamily: {
+              serif: ['Playfair Display', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              card: '0 18px 45px rgba(15, 23, 42, 0.24)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .glass {
+        background: radial-gradient(circle at top left, rgba(255,255,255,0.42), rgba(255,255,255,0.06));
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+      }
+      .fade-section {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.9s ease, transform 0.9s ease;
+      }
+      .fade-section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .parallax-hero {
+        background-image: url('https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg?auto=compress&cs=tinysrgb&w=1600');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+      @media (max-width: 1024px) {
+        .parallax-hero {
+          background-attachment: scroll;
+        }
+      }
+      @media (max-width: 640px) {
+        .parallax-hero {
+          background-position: center top;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-sand-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+    <div id="introOverlay" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-black via-navy-900 to-slate-900">
+      <div class="intro-logo">
+        <div class="intro-logo-subtitle">Hotel</div>
+        <div class="intro-logo-main">Monville Bhayli</div>
+      </div>
+    </div>
+
+    <a href="#booking" class="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 px-6 py-3 rounded-full bg-gold-500 text-white text-sm font-semibold shadow-lg shadow-amber-900/40 flex items-center gap-2 lg:hidden active:scale-95 transition-transform">
+      <span class="inline-block h-2 w-2 rounded-full bg-white animate-pulse"></span>
+      Book Now
+    </a>
+
+    <!-- NAVBAR -->
+    <header class="fixed inset-x-0 top-0 z-30 bg-gradient-to-b from-navy-900/95 via-navy-900/80 to-transparent text-white">
+      <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 lg:px-6">
+        <div class="flex items-center gap-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-amber-500 shadow-lg shadow-amber-900/40">
+            <span class="text-lg font-serif font-semibold">M</span>
+          </div>
+          <div>
+            <div class="text-sm tracking-[0.18em] uppercase text-sand-200/90">Hotel</div>
+            <div class="text-[1.05rem] font-semibold tracking-wide">Monville Bhayli</div>
+          </div>
+        </div>
+
+        <!-- Desktop menu -->
+        <div class="hidden items-center gap-8 text-sm font-medium lg:flex">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#rooms" class="nav-link">Rooms</a>
+          <a href="#amenities" class="nav-link">Amenities</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#offers" class="nav-link">Offers</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="hidden items-center gap-4 lg:flex">
+          <button class="rounded-full border border-white/25 px-4 py-2 text-xs font-medium tracking-wide text-sand-100/90 hover:border-gold-400/80 hover:text-white hover:bg-white/5 transition-colors">
+            Call Reception
+          </button>
+          <a href="#booking" class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold-400 via-amber-400 to-amber-500 px-6 py-2 text-sm font-semibold text-navy-900 shadow-lg shadow-amber-900/40">
+            <span class="absolute inset-0 translate-x-[-120%] bg-white/30 opacity-0 transition-all duration-500 group-hover:translate-x-[120%] group-hover:opacity-100"></span>
+            <span>Book Now</span>
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuButton" class="relative z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white shadow-md shadow-black/40 lg:hidden">
+          <span class="sr-only">Open menu</span>
+          <div class="space-y-1.5">
+            <span class="block h-0.5 w-5 rounded bg-sand-100 transition-all"></span>
+            <span class="block h-0.5 w-4 rounded bg-sand-100 transition-all"></span>
+            <span class="block h-0.5 w-5 rounded bg-sand-100 transition-all"></span>
+          </div>
+        </button>
+      </nav>
+
+      <!-- Mobile full-screen menu -->
+      <div id="mobileMenu" class="pointer-events-none fixed inset-0 z-20 translate-y-[-8px] bg-gradient-to-b from-navy-900 via-navy-900/98 to-navy-900/95 opacity-0 backdrop-blur-xl transition-all duration-300 lg:hidden">
+        <div class="mx-auto flex h-full max-w-6xl flex-col justify-between px-6 pb-10 pt-24">
+          <div class="space-y-8">
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#rooms" class="mobile-link">Rooms</a>
+            <a href="#amenities" class="mobile-link">Amenities</a>
+            <a href="#gallery" class="mobile-link">Gallery</a>
+            <a href="#offers" class="mobile-link">Offers</a>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+          </div>
+          <div class="space-y-4">
+            <a href="#booking" class="block rounded-full bg-gradient-to-r from-gold-400 via-amber-400 to-amber-500 px-5 py-3 text-center text-sm font-semibold text-navy-900 shadow-lg shadow-amber-900/40">Book Now</a>
+            <div class="flex items-center justify-between text-xs text-sand-200/70">
+              <span>Bhayli, Vadodara</span>
+              <span>+91-98765-43210</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main id="home" class="relative min-h-screen bg-navy-900 text-white">
+      <section class="relative flex min-h-screen items-center overflow-hidden pt-24">
+        <div class="absolute inset-0 parallax-hero">
+          <div class="absolute inset-0 bg-gradient-to-br from-navy-900/90 via-navy-900/75 to-navy-900/90"></div>
+        </div>
+
+        <div class="pointer-events-none absolute inset-0 opacity-60 mix-blend-screen">
+          <div class="absolute -left-32 top-20 h-64 w-64 rounded-full bg-gold-500/10 blur-3xl"></div>
+          <div class="absolute bottom-10 right-0 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-12 px-4 pb-16 pt-10 lg:flex-row lg:items-center lg:px-6 lg:pb-24 lg:pt-10">
+          <!-- Hero copy -->
+          <div class="fade-section lg:w-1/2">
+            <p class="mb-4 inline-flex items-center rounded-full bg-white/5 px-4 py-1 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-sand-200/80 ring-1 ring-white/10">
+              Luxury 4-star hotel &middot; Bhayli, Vadodara
+            </p>
+            <h1 class="mb-4 text-2xl font-serif font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              <span class="inline-block">Experience Premium Comfort at&nbsp;</span>
+              <span id="heroType" class="bg-gradient-to-r from-gold-400 via-amber-300 to-amber-500 bg-clip-text text-transparent">Hotel Monville Bhayli</span>
+            </h1>
+            <p class="mb-8 max-w-xl text-sm text-sand-100/85 sm:text-base">
+              Wake up to warm sunlight over Bhayli, refined interiors, and attentive service. Hotel Monville Bhayli blends contemporary elegance with the familiar warmth of Gujarat.
+            </p>
+            <div class="mb-10 flex flex-wrap items-center gap-4">
+              <a href="#booking" class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-400 via-amber-400 to-amber-500 px-6 py-3 text-sm font-semibold text-navy-900 shadow-lg shadow-amber-900/40">
+                <span>Check Availability</span>
+                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-navy-900/10 text-[0.7rem] group-hover:translate-x-0.5 transition-transform">
+                   bb
+                </span>
+              </a>
+              <a href="#rooms" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-sand-50 hover:border-gold-400/80 hover:bg-white/10 transition-colors">
+                View Rooms
+              </a>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 text-xs text-sand-100/70">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-300">4.7</span>
+                <div>
+                  <div class="font-semibold">Guest rating</div>
+                  <div class="text-[0.7rem] text-sand-100/60">1,200+ verified reviews</div>
+                </div>
+              </div>
+              <div class="h-10 w-px bg-white/15"></div>
+              <div>
+                <div class="font-semibold">Central Bhayli location</div>
+                <div class="text-[0.7rem] text-sand-100/60">Minutes from malls, corporate hubs & cafes</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking card -->
+          <div id="booking" class="fade-section lg:w-1/2">
+            <div class="glass relative mx-auto max-w-md rounded-3xl p-5 shadow-card shadow-black/50 sm:p-6">
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[0.7rem] uppercase tracking-[0.28em] text-sand-100/70">Book your stay</p>
+                  <p class="font-serif text-lg font-semibold text-sand-50">Check-in to Monville</p>
+                </div>
+                <div class="rounded-2xl bg-black/30 px-3 py-2 text-right">
+                  <p class="text-[0.65rem] uppercase tracking-[0.18em] text-sand-200/60">From</p>
+                  <p class="text-sm font-semibold text-gold-400">at 3,999 <span class="text-[0.65rem] text-sand-100/65">/ night</span></p>
+                </div>
+              </div>
+              <form id="bookingForm" class="space-y-3 text-xs text-sand-100/80">
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="space-y-1.5">
+                    <span class="block text-[0.7rem] uppercase tracking-[0.18em] text-sand-200/70">Check-in</span>
+                    <input type="date" required class="w-full rounded-2xl border border-white/15 bg-white/8 px-3 py-2 text-xs text-sand-50 placeholder:text-sand-200/60 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/80" />
+                  </label>
+                  <label class="space-y-1.5">
+                    <span class="block text-[0.7rem] uppercase tracking-[0.18em] text-sand-200/70">Check-out</span>
+                    <input type="date" required class="w-full rounded-2xl border border-white/15 bg-white/8 px-3 py-2 text-xs text-sand-50 placeholder:text-sand-200/60 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/80" />
+                  </label>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="space-y-1.5">
+                    <span class="block text-[0.7rem] uppercase tracking-[0.18em] text-sand-200/70">Guests</span>
+                    <select class="w-full rounded-2xl border border-white/15 bg-white/8 px-3 py-2 text-xs text-sand-50 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/80">
+                      <option>1 Guest</option>
+                      <option selected>2 Guests</option>
+                      <option>3 Guests</option>
+                      <option>4 Guests</option>
+                    </select>
+                  </label>
+                  <label class="space-y-1.5">
+                    <span class="block text-[0.7rem] uppercase tracking-[0.18em] text-sand-200/70">Room type</span>
+                    <select class="w-full rounded-2xl border border-white/15 bg-white/8 px-3 py-2 text-xs text-sand-50 focus:border-gold-400 focus:outline-none focus:ring-1 focus:ring-gold-400/80">
+                      <option>Deluxe Room</option>
+                      <option>Executive Room</option>
+                      <option>Premium Suite</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="flex items-center justify-between text-[0.7rem] text-sand-200/70">
+                  <span>Instant confirmation</span>
+                  <span class="inline-flex items-center gap-1">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Best rate today
+                  </span>
+                </div>
+                <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold-400 via-amber-400 to-amber-500 px-4 py-3 text-xs font-semibold text-navy-900 shadow-lg shadow-amber-900/40 hover:brightness-105 active:scale-[0.98] transition">
+                  <span>Search Rooms</span>
+                  <span class="text-sm">→</span>
+                </button>
+                <p id="bookingMessage" class="h-4 text-[0.7rem] text-emerald-300"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AMENITIES -->
+      <section id="amenities" class="fade-section bg-sand-50 py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">Amenities</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">Thoughtful comforts for every stay</h2>
+              <p class="mt-3 max-w-xl text-sm text-slate-600">
+                Every corner of Hotel Monville Bhayli is designed around ease and indulgence — from high-speed Wi-Fi to curated wellness experiences.
+              </p>
+            </div>
+            <p class="text-xs text-slate-500 max-w-xs">
+              All amenities are available for both business and leisure travellers, with dedicated staff to assist you 24/7.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            <!-- Each card -->
+            <div class="amenity-card">
+              <span class="amenity-icon">📶</span>
+              <p>Free Wi-Fi</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🥐</span>
+              <p>Free breakfast</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🅿️</span>
+              <p>Free parking</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">♿</span>
+              <p>Accessible</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🏊‍♂️</span>
+              <p>Pool</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">❄️</span>
+              <p>Air-conditioned</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🧺</span>
+              <p>Laundry service</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">💼</span>
+              <p>Business centre</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🐾</span>
+              <p>Pet-friendly</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🍽️</span>
+              <p>Room service</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">👨‍👩‍👧‍👦</span>
+              <p>Child friendly</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🍷</span>
+              <p>Restaurant</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🍳</span>
+              <p>Kitchen in all rooms</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">✈️</span>
+              <p>Airport shuttle</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🛁</span>
+              <p>Hot tub</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">💆‍♀️</span>
+              <p>Spa</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🏋️</span>
+              <p>Fitness centre</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">⛳</span>
+              <p>Golf course</p>
+            </div>
+            <div class="amenity-card">
+              <span class="amenity-icon">🚭</span>
+              <p>Smoke-free property</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROOMS -->
+      <section id="rooms" class="fade-section bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">Rooms & Suites</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">Spaces to slow down and exhale</h2>
+              <p class="mt-3 max-w-xl text-sm text-slate-600">
+                Choose from thoughtfully designed rooms and suites with warm tones, generous beds, and just the right amount of tech.
+              </p>
+            </div>
+            <p class="text-xs text-slate-500 max-w-xs">
+              Flexible early check-in and late check-out available on request, subject to availability.
+            </p>
+          </div>
+
+          <!-- Desktop grid -->
+          <div class="hidden gap-6 md:grid md:grid-cols-3">
+            <!-- Card 1 -->
+            <article class="room-card">
+              <div class="room-image room-image-primary" style="background-image: url('https://r2imghtlak.mmtcdn.com/r2-mmt-htl-image/htl-imgs/202301251418157550-fabb1e14838611eda1210a58a9feac02.jpg');"></div>
+              <div class="p-5">
+                <h3 class="font-serif text-lg font-semibold text-navy-900">Deluxe Room</h3>
+                <p class="mt-2 text-xs text-slate-600">Queen bed · City glimpse · Work desk · Rain shower</p>
+                <ul class="mt-3 flex flex-wrap gap-2 text-[0.7rem] text-slate-600">
+                  <li class="pill">High-speed Wi-Fi</li>
+                  <li class="pill">Complimentary breakfast</li>
+                  <li class="pill">Tea & coffee station</li>
+                </ul>
+                <div class="mt-5 flex items-center justify-between">
+                  <div>
+                    <p class="text-[0.65rem] uppercase tracking-[0.18em] text-slate-500">From</p>
+                    <p class="text-sm font-semibold text-navy-900">at 3,999 <span class="text-[0.65rem] text-slate-500">/ night</span></p>
+                  </div>
+                  <button class="room-btn">Book Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="room-card">
+              <div class="room-image room-image-secondary" style="background-image: url('https://r1imghtlak.mmtcdn.com/2b8feef4fae011edb9150a58a9feac02.jpeg');"></div>
+              <div class="p-5">
+                <h3 class="font-serif text-lg font-semibold text-navy-900">Executive Room</h3>
+                <p class="mt-2 text-xs text-slate-600">King bed · Lounge chair · Larger wardrobe · City view</p>
+                <ul class="mt-3 flex flex-wrap gap-2 text-[0.7rem] text-slate-600">
+                  <li class="pill">Dedicated work zone</li>
+                  <li class="pill">Priority check-in</li>
+                  <li class="pill">Evening turn-down</li>
+                </ul>
+                <div class="mt-5 flex items-center justify-between">
+                  <div>
+                    <p class="text-[0.65rem] uppercase tracking-[0.18em] text-slate-500">From</p>
+                    <p class="text-sm font-semibold text-navy-900">at 4,999 <span class="text-[0.65rem] text-slate-500">/ night</span></p>
+                  </div>
+                  <button class="room-btn">Book Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="room-card">
+              <div class="room-image" style="background-image: url('https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+              <div class="p-5">
+                <h3 class="font-serif text-lg font-semibold text-navy-900">Premium Suite</h3>
+                <p class="mt-2 text-xs text-slate-600">Separate living · Cityline view · Walk-in shower & tub</p>
+                <ul class="mt-3 flex flex-wrap gap-2 text-[0.7rem] text-slate-600">
+                  <li class="pill">Complimentary minibar</li>
+                  <li class="pill">Airport transfers*</li>
+                  <li class="pill">Late check-out*</li>
+                </ul>
+                <div class="mt-5 flex items-center justify-between">
+                  <div>
+                    <p class="text-[0.65rem] uppercase tracking-[0.18em] text-slate-500">From</p>
+                    <p class="text-sm font-semibold text-navy-900">at 6,999 <span class="text-[0.65rem] text-slate-500">/ night</span></p>
+                  </div>
+                  <button class="room-btn">Book Now</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Mobile slider -->
+          <div class="rooms-slider md:hidden">
+            <div class="rooms-track">
+              <!-- Slide items reuse same content in compact layout -->
+              <article class="room-slide">
+                <div class="room-image room-image-primary" style="background-image: url('https://r2imghtlak.mmtcdn.com/r2-mmt-htl-image/htl-imgs/202301251418157550-fabb1e14838611eda1210a58a9feac02.jpg');"></div>
+                <div class="p-4">
+                  <h3 class="font-serif text-base font-semibold text-navy-900">Deluxe Room</h3>
+                  <p class="mt-1 text-[0.75rem] text-slate-600">Queen bed · City glimpse · Work desk · Rain shower</p>
+                  <div class="mt-3 flex items-center justify-between">
+                    <p class="text-xs font-semibold text-navy-900">at 3,999 <span class="text-[0.65rem] text-slate-500">/ night</span></p>
+                    <button class="room-btn text-[0.75rem] px-4 py-2">Book</button>
+                  </div>
+                </div>
+              </article>
+              <article class="room-slide">
+                <div class="room-image room-image-secondary" style="background-image: url('https://r1imghtlak.mmtcdn.com/2b8feef4fae011edb9150a58a9feac02.jpeg');"></div>
+                <div class="p-4">
+                  <h3 class="font-serif text-base font-semibold text-navy-900">Executive Room</h3>
+                  <p class="mt-1 text-[0.75rem] text-slate-600">King bed · Lounge chair · Larger wardrobe · City view</p>
+                  <div class="mt-3 flex items-center justify-between">
+                    <p class="text-xs font-semibold text-navy-900">at 4,999 <span class="text-[0.65rem] text-slate-500">/ night</span></p>
+                    <button class="room-btn text-[0.75rem] px-4 py-2">Book</button>
+                  </div>
+                </div>
+              </article>
+              <article class="room-slide">
+                <div class="room-image" style="background-image: url('https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+                <div class="p-4">
+                  <h3 class="font-serif text-base font-semibold text-navy-900">Premium Suite</h3>
+                  <p class="mt-1 text-[0.75rem] text-slate-600">Separate living · Cityline view · Walk-in shower & tub</p>
+                  <div class="mt-3 flex items-center justify-between">
+                    <p class="text-xs font-semibold text-navy-900">at 6,999 <span class="text-[0.65rem] text-slate-500">/ night</span></p>
+                    <button class="room-btn text-[0.75rem] px-4 py-2">Book</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="mt-4 flex justify-center gap-2">
+              <button class="rooms-dot rooms-dot-active"></button>
+              <button class="rooms-dot"></button>
+              <button class="rooms-dot"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OFFERS / BANNER -->
+      <section id="offers" class="fade-section bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="glass flex flex-col gap-6 rounded-3xl px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-7">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-sand-100/70">Limited-time offer</p>
+              <h2 class="mt-1 font-serif text-2xl font-semibold text-sand-50">Stay 3 nights, pay for 2</h2>
+              <p class="mt-2 max-w-xl text-xs text-sand-100/80 sm:text-sm">
+                Extend your Bhayli getaway. Enjoy a complimentary third night on us when you book directly from our website.
+              </p>
+            </div>
+            <div class="flex flex-col items-start gap-3 sm:items-end">
+              <div class="flex items-baseline gap-2 text-sand-100">
+                <span class="text-3xl font-semibold text-gold-400">33%</span>
+                <span class="text-xs uppercase tracking-[0.22em] text-sand-100/70">value back</span>
+              </div>
+              <a href="#booking" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-400 via-amber-400 to-amber-500 px-5 py-2.5 text-xs font-semibold text-navy-900 shadow-md shadow-amber-900/40">
+                Unlock offer
+                <span class="text-sm">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery" class="fade-section bg-sand-50 py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">Gallery</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">A glimpse into Monville</h2>
+              <p class="mt-3 max-w-xl text-sm text-slate-600">
+                From soft-lit lobbies to crisp linens, explore the spaces that make Hotel Monville Bhayli feel like your second home.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            <!-- 8 images -->
+            <button class="gallery-item" data-index="0">
+              <img src="https://r1imghtlak.mmtcdn.com/6d4355fcfae011eda8240a58a9feac02.jpeg" alt="Monville Bhayli room" />
+            </button>
+            <button class="gallery-item" data-index="1">
+              <img src="https://r1imghtlak.mmtcdn.com/782a3d96fae011ed9e470a58a9feac02.jpeg" alt="Lobby seating at Monville Bhayli" />
+            </button>
+            <button class="gallery-item" data-index="2">
+              <img src="https://r1imghtlak.mmtcdn.com/1ee8be1afae011ed901e0a58a9feac02.jpeg" alt="Guest room interior at Monville Bhayli" />
+            </button>
+            <button class="gallery-item" data-index="3">
+              <img src="https://r1imghtlak.mmtcdn.com/a600ebaca14411ed8b0e0a58a9feac02.jpg" alt="Dining area at Monville Bhayli" />
+            </button>
+            <button class="gallery-item" data-index="4">
+              <img src="https://r2imghtlak.mmtcdn.com/r2-mmt-htl-image/htl-imgs/202301251418157550-10589602838711ed94310a58a9feac02.jpg" alt="Hotel Monville Bhayli exterior" />
+            </button>
+            <button class="gallery-item" data-index="5">
+              <img src="https://r2imghtlak.mmtcdn.com/r2-mmt-htl-image/room-imgs/202301251418157550-7546-12c2f806841811ed8d3d0a58a9feac02.jpg" alt="Premium room at Monville Bhayli" />
+            </button>
+            <button class="gallery-item" data-index="6">
+              <img src="https://r1imghtlak.mmtcdn.com/36971624fae011edbb510a58a9feac02.jpeg" alt="Monville Bhayli surroundings" />
+            </button>
+            <button class="gallery-item" data-index="7">
+              <img src="https://r1imghtlak.mmtcdn.com/90cafa7c-a0c8-4b9c-a850-b279aca1f6d3.jpg" alt="Spacious room at Monville Bhayli" />
+            </button>
+            <button class="gallery-item" data-index="8">
+              <img src="https://r1imghtlak.mmtcdn.com/82f8f0d2fae011edafa90a58a9feac02.jpeg" alt="Bathroom and amenities at Monville Bhayli" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div id="lightbox" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80">
+          <button id="lightboxClose" class="absolute right-5 top-7 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white">
+            ✕
+          </button>
+          <button id="lightboxPrev" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-3 py-2 text-xl text-white">‹</button>
+          <button id="lightboxNext" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-3 py-2 text-xl text-white">›</button>
+          <img id="lightboxImage" src="" alt="Gallery" class="max-h-[80vh] max-w-[90vw] rounded-2xl shadow-2xl" />
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="fade-section bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="grid gap-8 md:grid-cols-2 md:items-center">
+            <div class="relative order-2 md:order-1">
+              <div class="overflow-hidden rounded-3xl shadow-xl shadow-slate-300/60">
+                <img src="https://r1imghtlak.mmtcdn.com/6d4355fcfae011eda8240a58a9feac02.jpeg" alt="Hotel Monville Bhayli exterior" class="h-full w-full object-cover" />
+              </div>
+              <div class="absolute -bottom-6 -right-4 flex gap-4 rounded-2xl bg-black px-4 py-3 shadow-lg shadow-black/20">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.22em] text-slate-200/80">Rating</p>
+                  <p class="text-lg font-semibold text-white">4.7<span class="text-xs text-sand-100/70">/5</span></p>
+                </div>
+                <div class="h-10 w-px bg-white/20"></div>
+                <div>
+                  <p class="text-xs uppercase tracking-[0.22em] text-slate-200/80">Guests</p>
+                  <p class="text-lg font-semibold text-white">25k<span class="text-xs text-sand-100/70">+</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="order-1 md:order-2">
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">About</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">About Hotel Monville Bhayli</h2>
+              <p class="mt-3 text-sm text-slate-600">
+                Tucked into the evolving skyline of Bhayli, Hotel Monville Bhayli is designed for travellers who love quiet luxury. Think warm woods, soft textiles, and intuitive service that remembers how you like your morning chai.
+              </p>
+              <p class="mt-3 text-sm text-slate-600">
+                Located minutes away from corporate parks, cafés, and shopping, we are equally loved by business guests and families exploring Vadodara.
+              </p>
+              <div class="mt-6 grid grid-cols-3 gap-4 text-center text-xs text-slate-700">
+                <div class="rounded-2xl bg-sand-50 px-3 py-3">
+                  <p class="text-2xl font-semibold text-navy-900">4.7</p>
+                  <p class="mt-1 text-[0.7rem] uppercase tracking-[0.16em]">Guest rating</p>
+                </div>
+                <div class="rounded-2xl bg-sand-50 px-3 py-3">
+                  <p class="text-2xl font-semibold text-navy-900">08</p>
+                  <p class="mt-1 text-[0.7rem] uppercase tracking-[0.16em]">Years of care</p>
+                </div>
+                <div class="rounded-2xl bg-sand-50 px-3 py-3">
+                  <p class="text-2xl font-semibold text-navy-900">25k+</p>
+                  <p class="mt-1 text-[0.7rem] uppercase tracking-[0.16em]">Happy guests</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="fade-section bg-sand-50 py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="mb-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">Guest Stories</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">Reviews that make us smile</h2>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="overflow-hidden">
+              <div id="testimonialTrack" class="flex gap-4 transition-transform duration-500 ease-out">
+                <!-- slide 1 -->
+                <article class="testimonial-card">
+                  <p class="text-sm text-slate-700">
+                    "One of the calmest stays I've had in Vadodara. The staff at Monville Bhayli go out of their way to make things seamless, especially for early-morning flights."
+                  </p>
+                  <div class="mt-4 flex items-center justify-between text-xs">
+                    <div>
+                      <p class="font-semibold text-navy-900">Rohan Mehta</p>
+                      <p class="text-slate-500">Business traveller</p>
+                    </div>
+                    <p class="text-amber-500">★★★★★</p>
+                  </div>
+                </article>
+                <!-- slide 2 -->
+                <article class="testimonial-card">
+                  <p class="text-sm text-slate-700">
+                    "Beautiful rooms, very clean, and the breakfast spread had both local and international options. Our family felt genuinely looked after."
+                  </p>
+                  <div class="mt-4 flex items-center justify-between text-xs">
+                    <div>
+                      <p class="font-semibold text-navy-900">Nisha & Family</p>
+                      <p class="text-slate-500">Leisure stay</p>
+                    </div>
+                    <p class="text-amber-500">★★★★★</p>
+                  </div>
+                </article>
+                <!-- slide 3 -->
+                <article class="testimonial-card">
+                  <p class="text-sm text-slate-700">
+                    "Great location in Bhayli, quick access to my client sites. Fast Wi-Fi, quiet floors and a front desk that understands what business travellers need."
+                  </p>
+                  <div class="mt-4 flex items-center justify-between text-xs">
+                    <div>
+                      <p class="font-semibold text-navy-900">Priya Shah</p>
+                      <p class="text-slate-500">Corporate guest</p>
+                    </div>
+                    <p class="text-amber-500">★★★★☆</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <div class="flex gap-2">
+                <button class="testimonial-dot testimonial-dot-active"></button>
+                <button class="testimonial-dot"></button>
+                <button class="testimonial-dot"></button>
+              </div>
+              <div class="hidden gap-2 md:flex">
+                <button id="testimonialPrev" class="testimonial-arrow">‹</button>
+                <button id="testimonialNext" class="testimonial-arrow">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOCATION & CONTACT -->
+      <section id="contact" class="fade-section bg-white py-14 sm:py-16">
+        <div class="mx-auto max-w-6xl px-4 lg:px-6">
+          <div class="grid gap-8 md:grid-cols-2">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">Location</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">Find Hotel Monville Bhayli</h2>
+              <p class="mt-3 text-sm text-slate-600">
+                Bhayli Main Road, near key business districts and a short drive from Vadodara Airport.
+              </p>
+              <div class="mt-4 space-y-2 text-sm text-slate-700">
+                <p><span class="font-semibold">Address:</span> Hotel Monville Bhayli, Bhayli, Vadodara, Gujarat 390012</p>
+                <p><span class="font-semibold">Phone:</span> +91-98765-43210</p>
+                <p><span class="font-semibold">Email:</span> stay@monvillebhayli.com</p>
+              </div>
+              <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                <iframe
+                  title="Hotel Monville Bhayli location"
+                  src="https://www.google.com/maps?q=Hotel+Monville+Bhayli,+Bhayli,+Vadodara,+Gujarat&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  class="h-56 w-full border-0 sm:h-64"
+                ></iframe>
+              </div>
+              <p class="mt-2 text-xs text-slate-600">
+                Listed as a <span class="font-semibold">4-star hotel</span>.
+                <a
+                  href="https://maps.app.goo.gl/UMfeUoPBSdZRY2387"
+                  class="text-navy-900 underline decoration-gold-400/70 decoration-2 underline-offset-2"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open in Google Maps
+                </a>.
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-navy-800/70">Get in touch</p>
+              <h2 class="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">Write to us</h2>
+              <p class="mt-3 text-sm text-slate-600">
+                Share your travel dates, special requests or event requirements and our team will respond within a few hours.
+              </p>
+              <form id="contactForm" class="mt-4 space-y-3 text-xs sm:text-sm">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label class="space-y-1">
+                    <span class="text-slate-700">Name</span>
+                    <input name="name" required class="contact-input" placeholder="Full name" />
+                    <span class="form-error"></span>
+                  </label>
+                  <label class="space-y-1">
+                    <span class="text-slate-700">Email</span>
+                    <input name="email" type="email" required class="contact-input" placeholder="you@example.com" />
+                    <span class="form-error"></span>
+                  </label>
+                </div>
+                <label class="space-y-1">
+                  <span class="text-slate-700">Phone</span>
+                  <input name="phone" class="contact-input" placeholder="Optional" />
+                  <span class="form-error"></span>
+                </label>
+                <label class="space-y-1">
+                  <span class="text-slate-700">Message</span>
+                  <textarea name="message" rows="4" required class="contact-input resize-none" placeholder="Tell us about your stay or event"></textarea>
+                  <span class="form-error"></span>
+                </label>
+                <button type="submit" class="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-navy-900 to-navy-800 px-5 py-3 text-xs font-semibold text-sand-50 shadow-lg shadow-slate-500/40 hover:brightness-[1.04] active:scale-[0.99] transition">
+                  Send message
+                </button>
+                <p id="contactMessage" class="h-4 text-[0.75rem] text-emerald-600"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="bg-navy-900 py-10 text-sand-100">
+        <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 text-sm lg:flex-row lg:items-start lg:justify-between lg:px-6">
+          <div>
+            <div class="flex items-center gap-2">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-amber-500">
+                <span class="text-lg font-serif font-semibold text-navy-900">M</span>
+              </div>
+              <div>
+                <div class="text-[0.7rem] tracking-[0.22em] uppercase text-sand-200/80">Hotel</div>
+                <div class="text-sm font-semibold">Monville Bhayli</div>
+              </div>
+            </div>
+            <p class="mt-3 max-w-sm text-xs text-sand-100/80">
+              A modern neighbourhood hotel in Bhayli with a quiet, sophisticated charm and service that feels like home.
+            </p>
+            <div class="mt-4 flex gap-3 text-xs text-sand-200/80">
+              <a href="#" class="footer-pill">Instagram</a>
+              <a href="#" class="footer-pill">Facebook</a>
+              <a href="#" class="footer-pill">LinkedIn</a>
+            </div>
+          </div>
+          <div class="grid flex-1 gap-6 text-xs sm:grid-cols-3">
+            <div>
+              <p class="mb-3 text-[0.7rem] uppercase tracking-[0.22em] text-sand-200/80">Hotel</p>
+              <ul class="space-y-1.5 text-sand-100/80">
+                <li><a href="#rooms" class="hover:text-white">Rooms & Suites</a></li>
+                <li><a href="#amenities" class="hover:text-white">Amenities</a></li>
+                <li><a href="#offers" class="hover:text-white">Offers</a></li>
+                <li><a href="#gallery" class="hover:text-white">Gallery</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mb-3 text-[0.7rem] uppercase tracking-[0.22em] text-sand-200/80">Support</p>
+              <ul class="space-y-1.5 text-sand-100/80">
+                <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                <li><a href="#" class="hover:text-white">FAQ</a></li>
+                <li><a href="#" class="hover:text-white">Privacy policy</a></li>
+                <li><a href="#" class="hover:text-white">Terms of stay</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="mb-3 text-[0.7rem] uppercase tracking-[0.22em] text-sand-200/80">Book</p>
+              <p class="mb-3 text-sand-100/80">Reserve directly with us for the best rate and added flexibility.</p>
+              <a href="#booking" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-400 via-amber-400 to-amber-500 px-5 py-2.5 text-[0.7rem] font-semibold text-navy-900 shadow-md shadow-amber-900/40">
+                Book your stay
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-white/10 pt-4 text-center text-[0.7rem] text-sand-200/70">
+          © <span id="year"></span> Hotel Monville Bhayli. All rights reserved.
+        </div>
+      </footer>
+    </main>
+
+    <style>
+      .nav-link {
+        position: relative;
+        padding-bottom: 0.25rem;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 1px;
+        background: linear-gradient(to right, #e0b85a, #facc6b);
+        transition: width 0.25s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .mobile-link {
+        display: block;
+        font-size: 1.1rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(248, 250, 252, 0.9);
+      }
+      .amenity-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+        padding: 1rem 1.1rem;
+        border-radius: 1.1rem;
+        position: relative;
+        overflow: hidden;
+        background: radial-gradient(circle at top left, #fdf9f3, #ffffff);
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+        font-size: 0.8rem;
+        color: #0f172a;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+      .amenity-card::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.6), transparent 55%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .amenity-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+        border-color: rgba(224, 184, 90, 0.6);
+        background: radial-gradient(circle at top left, #fff7e6, #ffffff);
+      }
+      .amenity-card:hover::before {
+        opacity: 1;
+      }
+      .amenity-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.2rem;
+        width: 2.2rem;
+        border-radius: 999px;
+        background: radial-gradient(circle at 0 0, rgba(253, 244, 215, 1), rgba(248, 250, 252, 1));
+        box-shadow: 0 12px 32px rgba(180, 83, 9, 0.35);
+        font-size: 1.15rem;
+      }
+      .room-card {
+        overflow: hidden;
+        border-radius: 1.5rem;
+        background: #ffffff;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .room-image {
+        height: 210px;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 1;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .room-image.room-image-fade {
+        opacity: 0;
+      }
+      .room-card:hover .room-image,
+      .room-slide:hover .room-image {
+        transform: scale(1.05);
+      }
+      .pill {
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: #f9fafb;
+      }
+      .room-btn {
+        border-radius: 999px;
+        padding: 0.5rem 1.1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: linear-gradient(to right, #e0b85a, #fbbf24);
+        color: #0b1324;
+        box-shadow: 0 12px 28px rgba(180, 83, 9, 0.3);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .room-btn:active {
+        transform: scale(0.97);
+        box-shadow: 0 6px 18px rgba(180, 83, 9, 0.5);
+      }
+      .rooms-slider {
+        overflow: hidden;
+      }
+      .rooms-track {
+        display: flex;
+        transition: transform 0.45s ease-out;
+      }
+      .room-slide {
+        min-width: 100%;
+        border-radius: 1.5rem;
+        background: #ffffff;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+        overflow: hidden;
+      }
+      .rooms-dot {
+        height: 0.55rem;
+        width: 0.55rem;
+        border-radius: 999px;
+        background: #e5e7eb;
+      }
+      .rooms-dot-active {
+        width: 1.4rem;
+        background: linear-gradient(to right, #e0b85a, #fbbf24);
+      }
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1.2rem;
+        background: #e5e7eb;
+        padding: 0;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease, filter 0.5s ease;
+      }
+      .gallery-item::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 0 rgba(252, 211, 77, 0.4);
+        opacity: 0;
+        transition: box-shadow 0.35s ease, opacity 0.35s ease;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.05);
+        filter: brightness(1.08);
+      }
+      .gallery-item:hover::after {
+        opacity: 1;
+        box-shadow: inset 0 0 0 2px rgba(252, 211, 77, 0.7);
+      }
+      .testimonial-card {
+        min-width: 100%;
+        border-radius: 1.5rem;
+        background: #ffffff;
+        padding: 1.5rem 1.6rem;
+        box-shadow: 0 14px 35px rgba(15, 23, 42, 0.12);
+      }
+      @media (min-width: 768px) {
+        .testimonial-card {
+          min-width: 33.333%;
+        }
+      }
+      .testimonial-dot {
+        height: 0.55rem;
+        width: 0.55rem;
+        border-radius: 999px;
+        border: 1px solid rgba(30, 64, 175, 0.3);
+        background: #e5e7eb;
+      }
+      .testimonial-dot-active {
+        width: 1.4rem;
+        background: linear-gradient(to right, #e0b85a, #fbbf24);
+        border-color: transparent;
+      }
+      .testimonial-arrow {
+        height: 2rem;
+        width: 2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .contact-input {
+        width: 100%;
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        padding: 0.55rem 1rem;
+        font-size: 0.85rem;
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        background: #f9fafb;
+      }
+      textarea.contact-input {
+        border-radius: 1.2rem;
+      }
+      .contact-input:focus {
+        border-color: #e0b85a;
+        box-shadow: 0 0 0 1px rgba(224, 184, 90, 0.7);
+        background: #ffffff;
+      }
+      .form-error {
+        display: block;
+        height: 0.9rem;
+        font-size: 0.7rem;
+        color: #b91c1c;
+      }
+      .footer-pill {
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid rgba(226, 232, 240, 0.4);
+      }
+
+      /* Intro splash overlay */
+      #introOverlay {
+        opacity: 0;
+        animation: introOverlayFade 1.8s ease-out forwards;
+        will-change: opacity;
+      }
+
+      .intro-logo {
+        text-align: center;
+        color: #f9fafb;
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+      }
+
+      .intro-logo-subtitle {
+        font-size: 0.7rem;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        color: rgba(241, 245, 249, 0.8);
+        margin-bottom: 0.35rem;
+      }
+
+      .intro-logo-main {
+        font-family: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        padding: 0.9rem 1.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(249, 250, 251, 0.18);
+        background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.7));
+        box-shadow:
+          0 0 25px rgba(248, 250, 252, 0.4),
+          0 0 65px rgba(251, 191, 36, 0.55);
+        animation: introTextPulse 1.6s ease-out forwards;
+      }
+
+      @media (min-width: 640px) {
+        .intro-logo-main {
+          font-size: 2rem;
+        }
+      }
+
+      @keyframes introOverlayFade {
+        0% {
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        70% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes introTextPulse {
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+          box-shadow:
+            0 0 8px rgba(248, 250, 252, 0.25),
+            0 0 24px rgba(251, 191, 36, 0.3);
+        }
+        35% {
+          opacity: 1;
+          transform: scale(1);
+          box-shadow:
+            0 0 20px rgba(248, 250, 252, 0.45),
+            0 0 55px rgba(251, 191, 36, 0.65);
+        }
+        70% {
+          opacity: 1;
+          transform: scale(1.02);
+          box-shadow:
+            0 0 26px rgba(248, 250, 252, 0.55),
+            0 0 75px rgba(251, 191, 36, 0.7);
+        }
+        100% {
+          opacity: 0.9;
+          transform: scale(1);
+          box-shadow:
+            0 0 18px rgba(248, 250, 252, 0.4),
+            0 0 50px rgba(251, 191, 36, 0.55);
+        }
+      }
+    </style>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
